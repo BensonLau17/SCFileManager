@@ -1,0 +1,4 @@
+# 统一 LF 换行：Linux 项目的 shell 脚本在 CRLF 下会直接报错。
+* text=auto eol=lf
+*.png binary
+*.deb binary

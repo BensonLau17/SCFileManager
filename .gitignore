@@ -1,0 +1,27 @@
+# 构建产物
+build/
+build-*/
+*.deb
+*.o
+*.so
+*.a
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+Makefile
+install_manifest.txt
+compile_commands.json
+
+# 编辑器与 IDE
+.vscode/
+.idea/
+*.user
+*.swp
+*~
+.DS_Store
+
+# 打包与测试临时产物
+pkg/*.deb
+*.log
+*.tar.gz
