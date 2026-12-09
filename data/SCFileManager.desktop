@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=SCFileManager
+Name[zh_CN]=SCFileManager 文件管理器
+GenericName=File Manager
+GenericName[zh_CN]=文件管理器
+Comment=Browse and manage files
+Comment[zh_CN]=浏览和管理文件
+Exec=SCFileManager %U
+TryExec=SCFileManager
+Icon=SCFileManager
+Terminal=false
+Categories=FileManager;Utility;Core;Qt;
+Keywords=file;manager;folder;文件;管理器;目录;
+MimeType=inode/directory;
+StartupNotify=true
+StartupWMClass=SCFileManager

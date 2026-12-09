@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=X-XFCE-Helper
+Version=1.0
+Icon=SCFileManager
+Name=SCFileManager
+Name[zh_CN]=SCFileManager 文件管理器
+Comment=SCFileManager file manager
+Comment[zh_CN]=SCFileManager 文件管理器
+StartupNotify=true
+X-XFCE-Binaries=SCFileManager;
+X-XFCE-Category=FileManager
+X-XFCE-Commands=%B;
+X-XFCE-CommandsWithParameter=%B "%s";

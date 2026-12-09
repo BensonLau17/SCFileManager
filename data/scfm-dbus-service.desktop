@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=SCFileManager D-Bus service
+Name[zh_CN]=SCFileManager D-Bus 兼容服务
+Comment=Provides the Thunar and freedesktop file manager interfaces
+Comment[zh_CN]=提供 Thunar 与 freedesktop 文件管理器接口
+Exec=/usr/bin/scfm-dbus-service --daemon
+Icon=SCFileManager
+Terminal=false
+NoDisplay=true
+Categories=Utility;
