@@ -9,7 +9,8 @@
 class QHBoxLayout;
 class QToolButton;
 
-// 面包屑导航。双击空白处或按 Ctrl+L 切换成地址输入框。
+// 面包屑导航。单击面包屑空白处、双击任意处或按 Ctrl+L 切换成地址输入框，
+// 与 Windows 文件管理器的地址栏行为一致；输入框内按 Esc 取消。
 class PathBar : public QWidget
 {
     Q_OBJECT
@@ -28,7 +29,9 @@ Q_SIGNALS:
     void navigated(const QString &uri);
 
 protected:
+    void mousePressEvent(QMouseEvent *event) override;
     void mouseDoubleClickEvent(QMouseEvent *event) override;
+    bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
     void rebuild();

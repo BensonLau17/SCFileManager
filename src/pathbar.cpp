@@ -2,7 +2,9 @@
 // SPDX-License-Identifier: MIT
 #include "pathbar.h"
 
+#include <QEvent>
 #include <QHBoxLayout>
+#include <QKeyEvent>
 #include <QMouseEvent>
 #include <QToolButton>
 
@@ -61,12 +63,16 @@ PathBar::PathBar(QWidget *parent)
     m_crumbLayout->setContentsMargins(0, 0, 0, 0);
     m_crumbLayout->setSpacing(2);
     m_layout->addWidget(m_crumbArea, 1);
+    // 面包屑空白处的单击要落到 PathBar 上才能进入输入态，
+    // 按钮等子控件不受影响，仍各自接收自己的事件。
+    m_crumbArea->setAttribute(Qt::WA_TransparentForMouseEvents);
 
     m_edit->setVisible(false);
     m_edit->setClearButtonEnabled(true);
     m_edit->setPlaceholderText(QStringLiteral("输入路径或 URI，回车跳转"));
     m_layout->addWidget(m_edit, 1);
 
+    m_edit->installEventFilter(this);
     connect(m_edit, &QLineEdit::returnPressed, this, &PathBar::commitEdit);
     connect(m_edit, &QLineEdit::editingFinished, this, [this]() {
         if (m_edit->isVisible()) {
@@ -157,11 +163,35 @@ void PathBar::commitEdit()
     Q_EMIT navigated(scm::toUri(text));
 }
 
-// 双击路径栏进入输入态，方便直接粘贴路径。
+// 单击面包屑空白处进入输入态，与 Windows 文件管理器的地址栏一致。
+// 点击在按钮上时事件由按钮消费，不会走到这里。
+void PathBar::mousePressEvent(QMouseEvent *event)
+{
+    if (event->button() == Qt::LeftButton && !isEditing()) {
+        beginEdit();
+        return;
+    }
+    QWidget::mousePressEvent(event);
+}
+
+// 双击路径栏同样进入输入态。
 void PathBar::mouseDoubleClickEvent(QMouseEvent *event)
 {
     if (!isEditing()) {
         beginEdit();
     }
     QWidget::mouseDoubleClickEvent(event);
+}
+
+// 地址输入框内按 Esc 取消编辑，不触发跳转。
+bool PathBar::eventFilter(QObject *watched, QEvent *event)
+{
+    if (watched == m_edit && event->type() == QEvent::KeyPress) {
+        auto *key = static_cast<QKeyEvent *>(event);
+        if (key->key() == Qt::Key_Escape) {
+            endEdit();
+            return true;
+        }
+    }
+    return QWidget::eventFilter(watched, event);
 }

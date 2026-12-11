@@ -321,16 +321,32 @@ void MainWindow::createToolBar()
     m_toolBar = addToolBar(QStringLiteral("工具栏"));
     m_toolBar->setObjectName(QStringLiteral("mainToolBar"));
     m_toolBar->setMovable(false);
-    m_toolBar->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+    // 次级导航栏只显示图标，悬停时以文字提示，与 Windows 文件管理器一致。
+    m_toolBar->setToolButtonStyle(Qt::ToolButtonIconOnly);
+    m_toolBar->setIconSize(QSize(18, 18));
+
+    // Adwaita 的动作图标只提供 -symbolic 变体，不带后缀的名字解析不到；
+    // 兜底名同样用 symbolic 后缀，保证两处都能命中。
+    const auto icon = [](const char *name) {
+        return scm::themedIcon(QString::fromLatin1(name));
+    };
+    m_actBack->setIcon(icon("go-previous-symbolic"));
+    m_actForward->setIcon(icon("go-next-symbolic"));
+    m_actUp->setIcon(icon("go-up-symbolic"));
+    m_actRefresh->setIcon(icon("view-refresh-symbolic"));
+    m_actNewTab->setIcon(icon("tab-new-symbolic"));
+    m_actViewDetail->setIcon(icon("view-list-symbolic"));
+    m_actViewIcon->setIcon(icon("view-grid-symbolic"));
+
     m_toolBar->addAction(m_actBack);
     m_toolBar->addAction(m_actForward);
     m_toolBar->addAction(m_actUp);
     m_toolBar->addAction(m_actRefresh);
     m_toolBar->addSeparator();
     m_toolBar->addAction(m_actNewTab);
-    m_toolBar->addAction(m_actNewFolder);
     m_toolBar->addSeparator();
-    m_toolBar->addAction(m_actFind);
+    // “查找文件”与标签页右侧的过滤框重复，“新建文件夹”保留在菜单与右键菜单里，
+    // 两者都不再占用工具栏。
     m_toolBar->addAction(m_actViewDetail);
     m_toolBar->addAction(m_actViewIcon);
 }

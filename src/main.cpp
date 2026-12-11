@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 #include <QApplication>
 #include <QCommandLineParser>
+#include <QIcon>
 #include <QDBusAbstractAdaptor>
 #include <QDBusConnection>
 #include <QDBusInterface>
@@ -76,6 +77,13 @@ int main(int argc, char *argv[])
     qunsetenv("QT_NO_GLIB");
 
     QApplication app(argc, argv);
+
+    // Qt 默认图标主题是 hicolor，其中没有动作图标，QIcon::fromTheme 全部返回空，
+    // 工具栏与侧边栏因此只剩文字。Adwaita 提供完整的 actions 与 places 图标。
+    if (QIcon::themeName().isEmpty() || QIcon::themeName() == QLatin1String("hicolor")) {
+        QIcon::setThemeName(QStringLiteral("Adwaita"));
+    }
+
     QCoreApplication::setApplicationName(QStringLiteral(SCM_BINARY_NAME));
     QCoreApplication::setApplicationVersion(QStringLiteral(SCM_VERSION));
     QCoreApplication::setOrganizationName(QStringLiteral("ScienceLinux"));
