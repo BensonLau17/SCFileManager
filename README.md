@@ -1,0 +1,2 @@
+# SCFileManager
+Debian系统XFCE桌面环境下的文件管理器
